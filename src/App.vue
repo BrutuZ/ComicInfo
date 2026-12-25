@@ -4,7 +4,6 @@ import EntryCard from '@/components/EntryCard.vue'
 import FormSearch from '@/components/FormSearch.vue'
 import FormURL from '@/components/FormURL.vue'
 import ModalDialog from '@/components/ModalDialog.vue'
-import NavTab from '@/components/NavTab.vue'
 import SettingsPanel from '@/components/SettingsPanel.vue'
 import { bsTooltips } from '@/main'
 import { MangaInfo, type ParserOptions } from '@/types'
@@ -36,13 +35,13 @@ const options = ref({
     <ModalDialog v-if="xml" v-model:xml="xml" :key="'modal'" />
   </TransitionGroup>
 
-  <ul id="nav-bar" class="nav nav-tabs mt-2">
+  <!-- <ul id="nav-bar" class="nav nav-tabs mt-2">
     <NavTab v-model:active-tab="activeTab" tab-name="search">Search</NavTab>
     <NavTab v-model:active-tab="activeTab" tab-name="url">URL</NavTab>
     <NavTab v-model:active-tab="activeTab" tab-name="file" disabled>File</NavTab>
-  </ul>
+  </ul> -->
 
-  <div class="mb-3 border rounded-bottom p-2">
+  <div class="mb-3 mt-2 border rounded-bottom p-2">
     <SettingsPanel v-model:options="options" />
     <FormSearch
       v-if="activeTab == 'search'"

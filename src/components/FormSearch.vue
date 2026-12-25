@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SourceIcon from '@/components/SourceIcon.vue'
 import { capitalizeTags, unique } from '@/main'
 import { MangaBaka } from '@/parsers/Mangabaka'
 import { MangaInfo, type ParserOptions, type SearchResult } from '@/types'
@@ -113,6 +114,12 @@ const addResult = (manga: SearchResult) => {
       </li>
     </ul>
   </Transition>
+  <div class="row justify-content-end">
+    <small class="form-text col-sm-4 text-end">
+      <i>Powered by </i>
+      <SourceIcon :key="searchers[0].name" v-bind:source="searchers[0]()" />
+    </small>
+  </div>
 </template>
 
 <style lang="scss">
@@ -143,5 +150,11 @@ const addResult = (manga: SearchResult) => {
    animations can be calculated correctly. */
 .unfold-leave-active {
   position: absolute;
+}
+img.source-icons {
+  height: calc($small-font-size + $form-text-margin-top);
+}
+small.form-text {
+  font-size: $font-size-base * 0.6;
 }
 </style>
